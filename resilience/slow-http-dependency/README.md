@@ -14,6 +14,16 @@ O projeto não gera `.exe` (`UseAppHost=false` no `.csproj`): o app roda como DL
 
 Sobe em `http://localhost:5080`. O próprio app simula o serviço de pagamento em `/mock/payments/{id}`.
 
+## Estrutura
+
+| Arquivo                                  | Responsabilidade                              |
+|------------------------------------------|-----------------------------------------------|
+| `Program.cs`                             | monta e inicia a aplicação                    |
+| `Resilience/PaymentsClientExtensions.cs` | cliente HTTP com timeout, retry e circuit breaker |
+| `Endpoints/CheckoutEndpoints.cs`         | `/checkout/{id}` e tratamento das falhas      |
+| `Endpoints/MockPaymentEndpoints.cs`      | pagamento simulado                            |
+| `Models/Payment.cs`                      | dados do pagamento                            |
+
 ## Testar
 
 ### Pelo Swagger
