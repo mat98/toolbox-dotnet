@@ -1,4 +1,4 @@
 namespace SlowHttpDependency.Models;
 
-// Dados de um pagamento.
+// Interface
 public record Payment(int Id, string Status);
